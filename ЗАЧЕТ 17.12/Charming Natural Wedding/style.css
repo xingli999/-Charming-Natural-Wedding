@@ -1,0 +1,287 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    margin: 0;
+    color: #080808;
+    background: #fdfdfd;
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: 73px;
+    padding: 0 2.5%;
+    background: rgba(57,56,53,.77);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+}
+
+.header a {
+    color: white;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    text-decoration: none;
+}
+
+.logo {
+    font-size: 38px;
+    font-weight: normal;
+    letter-spacing: -4px;
+}
+
+.date {
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+nav {
+    display: flex;
+    gap: clamp(20px,3.2vw,65px);
+    font: 15px Arial,sans-serif;
+}
+
+h1 {
+    margin: 0;
+    height: 265px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Times New Roman',serif;
+    font-size: clamp(44px,7.5vw,150px);
+    font-weight: 400;
+    letter-spacing: .025em;
+    white-space: nowrap;
+}
+
+.hero {
+    min-height: 660px;
+    background: url('images/hero.jpg') center / cover no-repeat;
+    display: grid;
+    place-items: center;
+    color: white;
+    text-align: center;
+}
+
+.invitation {
+    font-size: clamp(22px,1.65vw,34px);
+    line-height: 1.25;
+    padding: 25px;
+}
+
+.invitation p {
+    margin: 0 0 38px;
+}
+
+.invitation p:last-child {
+    margin: 0;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 24px;
+    width: 54%;
+    margin: 0 0 0 6.7%;
+    padding: 48px 0;
+}
+
+.card {
+    aspect-ratio: 5 / 6;
+    border-radius: 10px;
+    background-position: center;
+    background-size: cover;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: clamp(20px,1.65vw,34px);
+    transition: filter .2s;
+}
+
+.card:hover {
+    filter: brightness(1.15);
+}
+
+.story {
+    background-image: url('images/story.jpg');
+}
+
+.details {
+    background-image: url('images/details.jpg');
+}
+
+.rsvp {
+    background-image: url('images/rsvp.jpg');
+}
+
+.registry-card {
+    background-image: url('images/registry-card.jpg');
+}
+
+.registry {
+    min-height: 750px;
+    background: url('images/registry.jpg') center / cover no-repeat;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: white;
+    padding: 35px;
+}
+
+.registry-content {
+    max-width: 780px;
+}
+
+h2 {
+    font-size: 34px;
+    font-weight: normal;
+    margin: 0 0 32px;
+}
+
+.registry p {
+    font-size: 27px;
+    line-height: 1.25;
+    margin: 0 0 40px;
+}
+
+.registry button {
+    width: min(100%,510px);
+    padding: 23px;
+    border: 0;
+    border-radius: 40px;
+    background: #817d68;
+    color: white;
+    font: 16px Arial,sans-serif;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.registry button:hover {
+    background: #696653;
+}
+
+#registry-message {
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+footer {
+    background: #ded9c8;
+    text-align: center;
+    padding: 76px 20px 85px;
+}
+
+footer .logo {
+    font-size: 58px;
+}
+
+footer p {
+    font-size: 34px;
+    line-height: 1.1;
+    margin: 20px 0 0;
+}
+
+@media (max-width: 800px) {
+    .header {
+        height: auto;
+        min-height: 73px;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px 20px;
+    }
+
+    nav {
+        gap: 16px;
+        font-size: 12px;
+    }
+
+    h1 {
+        height: 160px;
+    }
+
+    .hero {
+        min-height: 500px;
+    }
+
+    .cards {
+        width: 90%;
+        margin: auto;
+        gap: 14px;
+        padding: 28px 0;
+    }
+
+    .registry {
+        min-height: 520px;
+    }
+
+    .registry p {
+        font-size: 22px;
+    }
+
+}
+
+@media (max-width: 420px) {
+    h1 {
+        font-size: 39px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* Scroll animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card.reveal {
+    transition: opacity 0.65s ease, transform 0.65s ease, filter 0.2s ease;
+}
+
+.card.reveal:nth-child(even) {
+    transition-delay: 0.1s, 0.1s, 0s;
+}
+
+.registry button {
+    transition: background-color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+.reveal:focus-within {
+    opacity: 1;
+    transform: none;
+}
